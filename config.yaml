@@ -1,0 +1,40 @@
+project:
+  experiment_name: "/Shared/ai_lab_experiments02"
+  seed: 42
+
+data:
+  source:
+    type: "pickle"           # pickle | csv
+    train_path: "datasets/train.pkl"
+    test_path: "datasets/test.pkl"
+    target_col: "label"
+
+  dataloader:
+    enabled: false
+    batch_size: 256
+    num_workers: 0
+    pin_memory: true
+
+train:
+  enabled_models:
+    - "logreg_v1"
+    - "mlp_torch"
+
+models:
+  logreg_v1:
+    class_path: "models.sklearn_logreg.SklearnLogRegModel"
+    enabled: true
+    use_dataloader: false
+    params:
+      C: 1.0
+      max_iter: 300
+
+  mlp_torch:
+    class_path: "models.torch_mlp.TorchMLPModel"
+    enabled: true
+    use_dataloader: true
+    params:
+      hidden_size: 128
+      lr: 0.001
+      epochs: 5
+      batch_size: 256
